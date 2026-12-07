@@ -1,0 +1,234 @@
+
+:root {
+    --fondo: #F8F9FB;
+    --blanco: #FFFFFF;
+    --azul: #0A56CF;
+    --azul-hover: #0846A8;
+    --naranja: #B45309;
+    --naranja-hover: #92400E;
+    --verde: #2D7C31;
+    --verde-hover: #24652A;
+    --rojo: #B42318;
+    --texto: #243247;
+    --texto-secundario: #596B82;
+    --borde: #DCE3EC;
+    --neutro: #F0F4F9;
+    --sombra: 0 4px 16px rgba(20, 40, 70, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+}
+
+.contenedor {
+    width: 92%;
+    max-width: 1250px;
+    margin: 35px auto;
+}
+
+.encabezado {
+    background: var(--blanco);
+    padding: 22px 30px;
+    border-bottom: 4px solid var(--azul);
+    box-shadow: var(--sombra);
+}
+
+.logo {
+    color: var(--azul);
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.menu a {
+    color: var(--texto);
+    background: var(--blanco);
+    padding: 13px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    border: 1px solid var(--borde);
+}
+
+.menu a:hover,
+.menu a.activo {
+    background: var(--azul);
+    color: var(--blanco);
+}
+
+.tarjeta {
+    background: var(--blanco);
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+    border: 1px solid var(--borde);
+}
+
+h1, h2, h3 {
+    color: var(--texto);
+}
+
+h1 {
+    font-size: 28px;
+}
+
+p {
+    line-height: 1.6;
+}
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+    background: var(--blanco);
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th {
+    background: var(--azul);
+    color: var(--blanco);
+    padding: 15px;
+    text-align: left;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid var(--borde);
+}
+
+tr:hover td {
+    background: #F5F8FD;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 7px 0 17px;
+    border: 1px solid #BCC8D8;
+    border-radius: 7px;
+    font-size: 16px;
+    background: var(--blanco);
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 3px solid var(--azul);
+    outline-offset: 2px;
+}
+
+button, .boton {
+    display: inline-block;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 20px;
+    color: var(--blanco);
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    margin: 4px;
+}
+
+.boton-azul {
+    background: var(--azul);
+}
+
+.boton-naranja {
+    background: var(--naranja);
+}
+
+.boton-verde {
+    background: var(--verde);
+}
+
+.boton-rojo {
+    background: var(--rojo);
+}
+
+.boton-azul:hover {
+    background: var(--azul-hover);
+}
+
+.boton-naranja:hover {
+    background: var(--naranja-hover);
+}
+
+.boton-verde:hover {
+    background: var(--verde-hover);
+}
+
+button:focus, .boton:focus {
+    outline: 3px solid var(--azul);
+    outline-offset: 3px;
+}
+
+.estado {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: var(--neutro);
+    color: var(--texto);
+    font-weight: bold;
+}
+
+.mensaje-error {
+    background: #FEECEB;
+    color: var(--rojo);
+    padding: 13px;
+    border-radius: 7px;
+}
+
+@media (max-width: 700px) {
+    .contenedor {
+        width: 94%;
+        margin: 18px auto;
+    }
+
+    .encabezado {
+        padding: 18px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .menu {
+        flex-direction: column;
+    }
+
+    .menu a {
+        width: 100%;
+        text-align: center;
+        padding: 16px;
+    }
+
+    .tarjeta {
+        padding: 17px;
+    }
+
+    button, .boton {
+        min-height: 48px;
+        width: 100%;
+        margin: 5px 0;
+    }
+}
