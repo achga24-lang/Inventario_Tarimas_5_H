@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 02-12-2026 a las 22:00:22
--- Versión del servidor: 10.4.32-MariaDB
--- Versión de PHP: 8.2.12
+-- Tiempo de generación: 08-12-2026 a las 12:10:01
+-- Versión del servidor: 10.11.19-MariaDB
+-- Versión de PHP: 8.3.37
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -34,7 +34,7 @@ CREATE TABLE `altas` (
   `cantidad` int(11) NOT NULL,
   `fecha` datetime NOT NULL DEFAULT current_timestamp(),
   `observaciones` varchar(255) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ;
 
 --
 -- Volcado de datos para la tabla `altas`
@@ -45,7 +45,9 @@ INSERT INTO `altas` (`id_alta`, `id_tarima`, `id_usuario`, `cantidad`, `fecha`, 
 (2, 2, 1, 8, '2026-11-02 09:30:00', 'Reposicion'),
 (3, 3, 2, 12, '2026-11-03 10:00:00', 'Entrada de almacen'),
 (4, 4, 1, 6, '2026-11-04 11:00:00', 'Entrada de prueba'),
-(5, 1, 3, 5, '2026-11-05 12:00:00', 'Ajuste de inventario');
+(5, 1, 3, 5, '2026-11-05 12:00:00', 'Ajuste de inventario'),
+(6, 6, 1, 20, '2026-12-08 00:34:54', 'Prueba de funcionamiento del modulo de altas'),
+(7, 7, 6, 20, '2026-12-08 03:57:52', 'Prueba de entrada de tarimas');
 
 -- --------------------------------------------------------
 
@@ -62,7 +64,7 @@ CREATE TABLE `tarimas` (
   `inventario_inicial` int(11) NOT NULL DEFAULT 0,
   `estado_disponibilidad` enum('Disponible','No disponible') NOT NULL DEFAULT 'Disponible',
   `activo` tinyint(1) NOT NULL DEFAULT 1
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ;
 
 --
 -- Volcado de datos para la tabla `tarimas`
@@ -72,7 +74,10 @@ INSERT INTO `tarimas` (`id_tarima`, `codigo`, `tipo`, `descripcion`, `precio`, `
 (1, 'TAR-030', '30', 'Tarima de 30', 150.00, 100, 'Disponible', 1),
 (2, 'TAR-036', '36', 'Tarima de 36', 170.00, 100, 'Disponible', 1),
 (3, 'TAR-042', '42', 'Tarima de 42', 230.00, 100, 'Disponible', 1),
-(4, 'TAR-048', '48', 'Tarima de 48', 270.00, 100, 'Disponible', 1);
+(4, 'TAR-048', '48', 'Tarima de 48', 270.00, 100, 'Disponible', 1),
+(5, 'TAR-060', '60', 'Tarima de prueba actualizada', 280.00, 120, 'Disponible', 0),
+(6, 'TAR-061', '61', 'Tarima para pruebas de altas y ventas', 250.00, 0, 'No disponible', 1),
+(7, 'TAR-062', '62', 'Tarima de prueba actualizada', 280.00, 15, 'Disponible', 0);
 
 -- --------------------------------------------------------
 
@@ -100,7 +105,9 @@ INSERT INTO `usuarios` (`id_usuario`, `nombre`, `usuario`, `correo`, `contrasena
 (2, 'Ana Lopez', 'alopez', 'ana@inventario.local', 'cambiar_esta_clave', 'Empleado', 1, '2026-11-25 02:16:58'),
 (3, 'Carlos Ruiz', 'cruiz', 'carlos@inventario.local', 'cambiar_esta_clave', 'Empleado', 1, '2026-11-25 02:16:58'),
 (4, 'Maria Perez', 'mperez', 'maria@inventario.local', 'cambiar_esta_clave', 'Empleado', 1, '2026-11-25 02:16:58'),
-(5, 'Luis Garcia', 'lgarcia', 'luis@inventario.local', 'cambiar_esta_clave', 'Empleado', 1, '2026-11-25 02:16:58');
+(5, 'Luis Garcia', 'lgarcia', 'luis@inventario.local', 'cambiar_esta_clave', 'Empleado', 1, '2026-11-25 02:16:58'),
+(6, 'Karen Barrera Lopez', 'Karen', NULL, '$2y$10$iwCj.K3pevR8umcTCwIWgeaeLfoFCjnx3sxJZapojJWf0cEKWUDIS', 'Coadministrador', 1, '2026-12-08 03:44:01'),
+(7, 'Anahi Chavez Garcia', 'Ann', NULL, '$2y$10$G0HzWsS5XS2nyl.aLHMqy.NHZlCtTQn9WqLsbDCbQJY/lIlsL6Jm6', 'Coadministrador', 1, '2026-12-08 04:06:05');
 
 -- --------------------------------------------------------
 
@@ -115,20 +122,28 @@ CREATE TABLE `ventas` (
   `cantidad` int(11) NOT NULL,
   `precio_unitario` decimal(10,2) NOT NULL,
   `cliente_texto` varchar(120) NOT NULL DEFAULT 'Público General',
+  `telefono` varchar(10) DEFAULT NULL,
+  `direccion_entrega` varchar(255) DEFAULT NULL,
+  `referencias` varchar(255) DEFAULT NULL,
   `fecha` datetime NOT NULL DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ;
 
 --
 -- Volcado de datos para la tabla `ventas`
 --
 
-INSERT INTO `ventas` (`id_venta`, `id_tarima`, `id_usuario`, `cantidad`, `precio_unitario`, `cliente_texto`, `fecha`) VALUES
-(1, 1, 2, 3, 150.00, 'Publico General', '2026-11-06 10:00:00'),
-(2, 2, 3, 2, 170.00, 'Publico General', '2026-11-06 11:00:00'),
-(3, 3, 2, 4, 230.00, 'Cliente mostrador', '2026-11-07 12:00:00'),
-(4, 4, 4, 1, 270.00, 'Publico General', '2026-11-08 13:00:00'),
-(5, 1, 5, 2, 150.00, 'Cliente mostrador', '2026-11-09 14:00:00'),
-(6, 1, 1, 3, 150.00, 'Maria', '2026-11-24 21:05:54');
+INSERT INTO `ventas` (`id_venta`, `id_tarima`, `id_usuario`, `cantidad`, `precio_unitario`, `cliente_texto`, `telefono`, `direccion_entrega`, `referencias`, `fecha`) VALUES
+(1, 1, 2, 3, 150.00, 'Publico General', NULL, NULL, NULL, '2026-11-06 10:00:00'),
+(2, 2, 3, 2, 170.00, 'Publico General', NULL, NULL, NULL, '2026-11-06 11:00:00'),
+(3, 3, 2, 4, 230.00, 'Cliente mostrador', NULL, NULL, NULL, '2026-11-07 12:00:00'),
+(4, 4, 4, 1, 270.00, 'Publico General', NULL, NULL, NULL, '2026-11-08 13:00:00'),
+(5, 1, 5, 2, 150.00, 'Cliente mostrador', NULL, NULL, NULL, '2026-11-09 14:00:00'),
+(6, 1, 1, 3, 150.00, 'Maria', NULL, NULL, NULL, '2026-11-24 21:05:54'),
+(7, 6, 6, 5, 250.00, 'Cliente de prueba', '0000000000', 'Calle Ejemplo 25, Colonia Prueba, Hidalgo', 'Entrega de prueba, no realizar envio', '2026-12-08 01:14:13'),
+(8, 6, 6, 15, 250.00, 'Maria', '0000000000', 'Calle 20', 'Azul', '2026-12-08 01:17:49'),
+(9, 1, 1, 2, 150.00, 'Cliente Prueba Frecuente', '0000000000', 'Calle de prueba 123', 'Prueba del sistema', '2026-12-08 02:35:14'),
+(10, 1, 1, 3, 150.00, 'Cliente Prueba Frecuente', '0000000000', 'Calle de prueba 123', 'Segunda prueba del sistema', '2026-12-08 02:38:21'),
+(11, 7, 6, 5, 280.00, 'Cliente de prueba', '0000000000', 'Calle de prueba 123', 'Domicilio de prueba', '2026-12-08 04:06:02');
 
 --
 -- Disparadores `ventas`
@@ -168,15 +183,6 @@ CREATE TABLE `vista_existencias` (
 ,`estado_disponibilidad` enum('Disponible','No disponible')
 ,`activo` tinyint(1)
 );
-
--- --------------------------------------------------------
-
---
--- Estructura para la vista `vista_existencias`
---
-DROP TABLE IF EXISTS `vista_existencias`;
-
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vista_existencias`  AS SELECT `t`.`id_tarima` AS `id_tarima`, `t`.`codigo` AS `codigo`, `t`.`tipo` AS `tipo`, `t`.`descripcion` AS `descripcion`, `t`.`precio` AS `precio`, `t`.`inventario_inicial`+ coalesce(`a`.`total_altas`,0) - coalesce(`v`.`total_ventas`,0) AS `existencias`, `t`.`estado_disponibilidad` AS `estado_disponibilidad`, `t`.`activo` AS `activo` FROM ((`tarimas` `t` left join (select `altas`.`id_tarima` AS `id_tarima`,sum(`altas`.`cantidad`) AS `total_altas` from `altas` group by `altas`.`id_tarima`) `a` on(`a`.`id_tarima` = `t`.`id_tarima`)) left join (select `ventas`.`id_tarima` AS `id_tarima`,sum(`ventas`.`cantidad`) AS `total_ventas` from `ventas` group by `ventas`.`id_tarima`) `v` on(`v`.`id_tarima` = `t`.`id_tarima`)) ;
 
 --
 -- Índices para tablas volcadas
@@ -221,25 +227,34 @@ ALTER TABLE `ventas`
 -- AUTO_INCREMENT de la tabla `altas`
 --
 ALTER TABLE `altas`
-  MODIFY `id_alta` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id_alta` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `tarimas`
 --
 ALTER TABLE `tarimas`
-  MODIFY `id_tarima` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id_tarima` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `id_usuario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id_usuario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT de la tabla `ventas`
 --
 ALTER TABLE `ventas`
-  MODIFY `id_venta` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id_venta` int(11) NOT NULL AUTO_INCREMENT;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `vista_existencias`
+--
+DROP TABLE IF EXISTS `vista_existencias`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vista_existencias`  AS SELECT `t`.`id_tarima` AS `id_tarima`, `t`.`codigo` AS `codigo`, `t`.`tipo` AS `tipo`, `t`.`descripcion` AS `descripcion`, `t`.`precio` AS `precio`, `t`.`inventario_inicial`+ coalesce(`a`.`total_altas`,0) - coalesce(`v`.`total_ventas`,0) AS `existencias`, `t`.`estado_disponibilidad` AS `estado_disponibilidad`, `t`.`activo` AS `activo` FROM ((`tarimas` `t` left join (select `altas`.`id_tarima` AS `id_tarima`,sum(`altas`.`cantidad`) AS `total_altas` from `altas` group by `altas`.`id_tarima`) `a` on(`a`.`id_tarima` = `t`.`id_tarima`)) left join (select `ventas`.`id_tarima` AS `id_tarima`,sum(`ventas`.`cantidad`) AS `total_ventas` from `ventas` group by `ventas`.`id_tarima`) `v` on(`v`.`id_tarima` = `t`.`id_tarima`)) ;
 
 --
 -- Restricciones para tablas volcadas
